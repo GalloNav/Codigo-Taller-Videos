@@ -76,6 +76,10 @@ public class Inscripcion {
 		return estatus;
 	}
 
+    public boolean permiteConstancia() {
+        return alumno.isActivo() && "ACTIVA".equals(estatus) && periodo.isVigente();
+    }
+
 	public Instant getCreatedAt() {
 		return createdAt;
 	}

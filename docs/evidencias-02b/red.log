@@ -1,0 +1,128 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24675 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------------< com.constancias:constancias >---------------------
+[INFO] Building constancias 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ constancias ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ constancias ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ constancias ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ constancias ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ constancias ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.constancias.alumnos.InscripcionTest
+[ERROR] Tests run: 6, Failures: 0, Errors: 6, Skipped: 0, Time elapsed: 0.074 s <<< FAILURE! -- in com.constancias.alumnos.InscripcionTest
+[ERROR] com.constancias.alumnos.InscripcionTest.alumnoInactivoRechazaEmision -- Time elapsed: 0.036 s <<< ERROR!
+java.lang.UnsupportedOperationException: Fase roja: regla pendiente
+	at com.constancias.alumnos.infrastructure.persistence.Inscripcion.permiteConstancia(Inscripcion.java:80)
+	at com.constancias.alumnos.InscripcionTest.alumnoInactivoRechazaEmision(InscripcionTest.java:18)
+
+[ERROR] com.constancias.alumnos.InscripcionTest.estatusDesconocidoRechazaEmision -- Time elapsed: 0.006 s <<< ERROR!
+java.lang.UnsupportedOperationException: Fase roja: regla pendiente
+	at com.constancias.alumnos.infrastructure.persistence.Inscripcion.permiteConstancia(Inscripcion.java:80)
+	at com.constancias.alumnos.InscripcionTest.estatusDesconocidoRechazaEmision(InscripcionTest.java:19)
+
+[ERROR] com.constancias.alumnos.InscripcionTest.bajaHistoricaRechazaEmision -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Fase roja: regla pendiente
+	at com.constancias.alumnos.infrastructure.persistence.Inscripcion.permiteConstancia(Inscripcion.java:80)
+	at com.constancias.alumnos.InscripcionTest.bajaHistoricaRechazaEmision(InscripcionTest.java:17)
+
+[ERROR] com.constancias.alumnos.InscripcionTest.bajaVigenteRechazaEmision -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Fase roja: regla pendiente
+	at com.constancias.alumnos.infrastructure.persistence.Inscripcion.permiteConstancia(Inscripcion.java:80)
+	at com.constancias.alumnos.InscripcionTest.bajaVigenteRechazaEmision(InscripcionTest.java:15)
+
+[ERROR] com.constancias.alumnos.InscripcionTest.activaHistoricaRechazaEmision -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Fase roja: regla pendiente
+	at com.constancias.alumnos.infrastructure.persistence.Inscripcion.permiteConstancia(Inscripcion.java:80)
+	at com.constancias.alumnos.InscripcionTest.activaHistoricaRechazaEmision(InscripcionTest.java:16)
+
+[ERROR] com.constancias.alumnos.InscripcionTest.activaVigentePermiteEmitir -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Fase roja: regla pendiente
+	at com.constancias.alumnos.infrastructure.persistence.Inscripcion.permiteConstancia(Inscripcion.java:80)
+	at com.constancias.alumnos.InscripcionTest.activaVigentePermiteEmitir(InscripcionTest.java:14)
+
+[INFO] Running com.constancias.constancias.EmisionServiceTest
+[ERROR] Tests run: 4, Failures: 2, Errors: 2, Skipped: 0, Time elapsed: 0.556 s <<< FAILURE! -- in com.constancias.constancias.EmisionServiceTest
+[ERROR] com.constancias.constancias.EmisionServiceTest.inelegibleNoGuardaNiAvisa -- Time elapsed: 0.061 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.UnsupportedOperationException>
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3234)
+	at com.constancias.constancias.EmisionServiceTest.inelegibleNoGuardaNiAvisa(EmisionServiceTest.java:35)
+Caused by: java.lang.UnsupportedOperationException: Fase roja: emisi�n pendiente
+	at com.constancias.constancias.application.EmisionService.generar(EmisionService.java:19)
+	at com.constancias.constancias.EmisionServiceTest.lambda$inelegibleNoGuardaNiAvisa$0(EmisionServiceTest.java:35)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:54)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	... 2 more
+
+[ERROR] com.constancias.constancias.EmisionServiceTest.guardaInstantaneaYAvisaUnaVez -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Fase roja: emisi�n pendiente
+	at com.constancias.constancias.application.EmisionService.generar(EmisionService.java:19)
+	at com.constancias.constancias.EmisionServiceTest.guardaInstantaneaYAvisaUnaVez(EmisionServiceTest.java:26)
+
+[ERROR] com.constancias.constancias.EmisionServiceTest.errorPersistenciaNoAvisa -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.UnsupportedOperationException>
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3234)
+	at com.constancias.constancias.EmisionServiceTest.errorPersistenciaNoAvisa(EmisionServiceTest.java:37)
+Caused by: java.lang.UnsupportedOperationException: Fase roja: emisi�n pendiente
+	at com.constancias.constancias.application.EmisionService.generar(EmisionService.java:19)
+	at com.constancias.constancias.EmisionServiceTest.lambda$errorPersistenciaNoAvisa$0(EmisionServiceTest.java:37)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:54)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	... 2 more
+
+[ERROR] com.constancias.constancias.EmisionServiceTest.emisionesDistintasTienenFoliosDistintos -- Time elapsed: 0.002 s <<< ERROR!
+java.lang.UnsupportedOperationException: Fase roja: emisi�n pendiente
+	at com.constancias.constancias.application.EmisionService.generar(EmisionService.java:19)
+	at com.constancias.constancias.EmisionServiceTest.emisionesDistintasTienenFoliosDistintos(EmisionServiceTest.java:38)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   EmisionServiceTest.errorPersistenciaNoAvisa:37 Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.UnsupportedOperationException>
+[ERROR]   EmisionServiceTest.inelegibleNoGuardaNiAvisa:35 Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.UnsupportedOperationException>
+[ERROR] Errors: 
+[ERROR]   InscripcionTest.activaHistoricaRechazaEmision:16 � UnsupportedOperation Fase roja: regla pendiente
+[ERROR]   InscripcionTest.activaVigentePermiteEmitir:14 � UnsupportedOperation Fase roja: regla pendiente
+[ERROR]   InscripcionTest.alumnoInactivoRechazaEmision:18 � UnsupportedOperation Fase roja: regla pendiente
+[ERROR]   InscripcionTest.bajaHistoricaRechazaEmision:17 � UnsupportedOperation Fase roja: regla pendiente
+[ERROR]   InscripcionTest.bajaVigenteRechazaEmision:15 � UnsupportedOperation Fase roja: regla pendiente
+[ERROR]   InscripcionTest.estatusDesconocidoRechazaEmision:19 � UnsupportedOperation Fase roja: regla pendiente
+[ERROR]   EmisionServiceTest.emisionesDistintasTienenFoliosDistintos:38 � UnsupportedOperation Fase roja: emisi�n pendiente
+[ERROR]   EmisionServiceTest.guardaInstantaneaYAvisaUnaVez:26 � UnsupportedOperation Fase roja: emisi�n pendiente
+[INFO] 
+[ERROR] Tests run: 10, Failures: 2, Errors: 8, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.918 s
+[INFO] Finished at: 2026-11-28T15:51:03-07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project constancias: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\RAM\Documents\GitHub\Codigo-Taller-Videos\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
