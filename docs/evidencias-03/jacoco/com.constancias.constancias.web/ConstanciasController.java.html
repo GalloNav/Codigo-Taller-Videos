@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConstanciasController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">constancias</a> &gt; <a href="index.source.html" class="el_package">com.constancias.constancias.web</a> &gt; <span class="el_source">ConstanciasController.java</span></div><h1>ConstanciasController.java</h1><pre class="source lang-java linenums">package com.constancias.constancias.web;
+
+import com.constancias.alumnos.api.AlumnoResumen;
+import com.constancias.alumnos.api.ConsultaAlumnos;
+import com.constancias.alumnos.api.InscripcionConfirmada;
+import com.constancias.constancias.api.ConstanciaEmitida;
+import com.constancias.constancias.application.EmisionService;
+import com.constancias.constancias.infrastructure.persistence.Constancia;
+import java.util.List;
+import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.UUID;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * Expone los endpoints HTTP para buscar alumnos y gestionar sus constancias.
+ */
+@RestController
+@RequestMapping(&quot;/api&quot;)
+@Tag(name = &quot;Constancias&quot;, description = &quot;Operaciones de consulta, confirmación y emisión de constancias.&quot;)
+public class ConstanciasController {
+
+	private final ConsultaAlumnos alumnos;
+	private final EmisionService emision;
+
+	/**
+	 * Crea el controlador con los servicios de consulta y emisión.
+	 *
+	 * @param alumnos servicio de búsqueda y confirmación de alumnos
+	 * @param emision servicio de emisión y consulta de constancias
+	 */
+<span class="fc" id="L44">	public ConstanciasController(ConsultaAlumnos alumnos, EmisionService emision) {</span>
+<span class="fc" id="L45">		this.alumnos = alumnos;</span>
+<span class="fc" id="L46">		this.emision = emision;</span>
+<span class="fc" id="L47">	}</span>
+
+	/**
+	 * Busca alumnos cuya matrícula contiene el texto indicado.
+	 *
+	 * @param id fragmento de matrícula utilizado en la búsqueda
+	 * @return alumnos coincidentes; puede ser una lista vacía
+	 */
+	@GetMapping(&quot;/alumnos&quot;)
+	@Operation(summary = &quot;Buscar alumnos&quot;, description = &quot;Busca alumnos por coincidencia con su matrícula.&quot;)
+	@ApiResponse(responseCode = &quot;200&quot;, description = &quot;Alumnos encontrados; puede ser una lista vacía.&quot;)
+	public List&lt;AlumnoResumen&gt; buscar(@RequestParam String id) {
+<span class="fc" id="L59">		return alumnos.buscar(id);</span>
+	}
+
+	/**
+	 * Confirma los datos de inscripción del alumno para determinar si puede obtener una constancia.
+	 *
+	 * @param id identificador UUID del alumno
+	 * @return datos confirmados del alumno y su inscripción
+	 * @throws NoSuchElementException si no se encontró al alumno
+	 * @throws IllegalStateException si su inscripción no permite emitir una constancia
+	 */
+	@GetMapping(&quot;/alumnos/{id}/confirmacion&quot;)
+	@Operation(summary = &quot;Confirmar inscripción&quot;, description = &quot;Consulta si el alumno tiene una inscripción vigente que permite emitir una constancia.&quot;)
+	@ApiResponse(responseCode = &quot;200&quot;, description = &quot;Inscripción confirmada.&quot;)
+	@ApiResponse(responseCode = &quot;400&quot;, description = &quot;El identificador del alumno no tiene un formato UUID válido.&quot;)
+	@ApiResponse(responseCode = &quot;404&quot;, description = &quot;No se encontró al alumno.&quot;)
+	@ApiResponse(responseCode = &quot;409&quot;, description = &quot;El alumno no tiene una inscripción vigente válida para emitir una constancia.&quot;)
+	public InscripcionConfirmada confirmar(@PathVariable UUID id) {
+<span class="nc" id="L77">		return alumnos.confirmar(id);</span>
+	}
+
+	/**
+	 * Emite una constancia para el alumno y responde con estado HTTP 201.
+	 *
+	 * @param id identificador UUID del alumno
+	 * @return respuesta con la constancia emitida
+	 * @throws NoSuchElementException si no se encontró al alumno
+	 * @throws IllegalStateException si su inscripción no permite emitir una constancia
+	 */
+	@PostMapping(&quot;/alumnos/{id}/constancias&quot;)
+	@Operation(summary = &quot;Emitir constancia&quot;, description = &quot;Emite una constancia para el alumno y devuelve sus datos.&quot;)
+	@ApiResponse(responseCode = &quot;201&quot;, description = &quot;Constancia emitida.&quot;)
+	@ApiResponse(responseCode = &quot;404&quot;, description = &quot;No se encontró al alumno.&quot;)
+	@ApiResponse(responseCode = &quot;409&quot;, description = &quot;El alumno no tiene una inscripción vigente válida para emitir una constancia.&quot;)
+	public ResponseEntity&lt;ConstanciaEmitida&gt; generar(@PathVariable UUID id) {
+<span class="fc" id="L94">		return ResponseEntity.status(HttpStatus.CREATED).body(convertir(emision.generar(id)));</span>
+	}
+
+	/**
+	 * Consulta las constancias emitidas para el alumno.
+	 *
+	 * @param id identificador UUID del alumno
+	 * @return constancias del alumno; puede ser una lista vacía
+	 */
+	@GetMapping(&quot;/alumnos/{id}/constancias&quot;)
+	@Operation(summary = &quot;Consultar constancias&quot;, description = &quot;Obtiene las constancias emitidas para un alumno.&quot;)
+	@ApiResponse(responseCode = &quot;200&quot;, description = &quot;Constancias del alumno; puede ser una lista vacía.&quot;)
+	public List&lt;ConstanciaEmitida&gt; consultar(@PathVariable UUID id) {
+<span class="fc" id="L107">		return emision.consultarPorAlumno(id);</span>
+	}
+
+	private ConstanciaEmitida convertir(Constancia constancia) {
+<span class="fc" id="L111">		return new ConstanciaEmitida(constancia.getFolio(), constancia.getAlumnoId(), constancia.getMatricula(),</span>
+<span class="fc" id="L112">				constancia.getNombreCompleto(), constancia.getCarrera(), constancia.getSemestre(),</span>
+<span class="fc" id="L113">				constancia.getPeriodoClave(), constancia.getEstado(), constancia.getEmitidaEn());</span>
+	}
+
+	/**
+	 * Convierte la ausencia de un elemento en una respuesta HTTP 404.
+	 *
+	 * @param e excepción que contiene el mensaje del error
+	 * @return cuerpo de respuesta con el mensaje asociado a la clave {@code error}
+	 */
+	@ResponseStatus(HttpStatus.NOT_FOUND)
+	@ExceptionHandler(NoSuchElementException.class)
+	public Map&lt;String, String&gt; ausente(NoSuchElementException e) {
+<span class="fc" id="L125">		return Map.of(&quot;error&quot;, e.getMessage());</span>
+	}
+
+	/**
+	 * Convierte un estado no válido en una respuesta HTTP 409.
+	 *
+	 * @param e excepción que contiene el mensaje del error
+	 * @return cuerpo de respuesta con el mensaje asociado a la clave {@code error}
+	 */
+	@ResponseStatus(HttpStatus.CONFLICT)
+	@ExceptionHandler(IllegalStateException.class)
+	public Map&lt;String, String&gt; invalida(IllegalStateException e) {
+<span class="fc" id="L137">		return Map.of(&quot;error&quot;, e.getMessage());</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

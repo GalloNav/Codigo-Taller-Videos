@@ -76,6 +76,12 @@ public class Inscripcion {
 		return estatus;
 	}
 
+    /**
+     * Comprueba si el alumno está activo, la inscripción tiene estado activa y su periodo está vigente.
+     *
+     * @return {@code true} si se cumplen las tres condiciones para emitir una constancia;
+     *         {@code false} en caso contrario
+     */
     public boolean permiteConstancia() {
         return alumno.isActivo() && "ACTIVA".equals(estatus) && periodo.isVigente();
     }
