@@ -107,6 +107,22 @@ public class ConstanciasController {
 		return emision.consultarPorAlumno(id);
 	}
 
+	/**
+	 * Busca una constancia emitida a partir de su folio.
+	 *
+	 * @param folio folio de la constancia
+	 * @return constancia emitida con ese folio
+	 * @throws NoSuchElementException si no existe una constancia con ese folio
+	 */
+	@GetMapping("/constancias/{folio}")
+	@Operation(summary = "Buscar constancia por folio", description = "Obtiene una constancia emitida a partir de su folio.")
+	@ApiResponse(responseCode = "200", description = "Constancia encontrada.")
+	@ApiResponse(responseCode = "404", description = "No existe una constancia con ese folio.")
+	public ConstanciaEmitida buscarPorFolio(@PathVariable String folio) {
+		return emision.buscarPorFolio(folio)
+				.orElseThrow(() -> new NoSuchElementException("Constancia no encontrada: " + folio));
+	}
+
 	private ConstanciaEmitida convertir(Constancia constancia) {
 		return new ConstanciaEmitida(constancia.getFolio(), constancia.getAlumnoId(), constancia.getMatricula(),
 				constancia.getNombreCompleto(), constancia.getCarrera(), constancia.getSemestre(),

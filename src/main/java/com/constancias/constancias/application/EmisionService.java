@@ -7,6 +7,8 @@ import com.constancias.notificaciones.api.Notificador;
 import java.time.Instant;
 import java.time.Year;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -77,6 +79,19 @@ public class EmisionService {
   return constancias.findByAlumnoIdOrderByEmitidaEnDesc(alumnoId).stream()
    .map(this::convertir)
    .toList();
+ }
+
+ /**
+  * Busca una constancia emitida por su folio.
+  *
+  * @param folio folio único de la constancia, por ejemplo {@code CONST-2026-000001}
+  * @return la constancia encontrada, o vacío si no existe ninguna con ese folio
+  * @throws NullPointerException si {@code folio} es {@code null}
+  */
+ @Transactional(readOnly = true)
+ public Optional<ConstanciaEmitida> buscarPorFolio(String folio) {
+  Objects.requireNonNull(folio, "folio");
+  return constancias.findByFolio(folio).map(this::convertir);
  }
  private String siguienteFolio() {
   if (folios == null) {
