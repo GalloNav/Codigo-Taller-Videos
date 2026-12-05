@@ -14,3 +14,9 @@
 - Ejecutar `.\mvnw.cmd verify` antes de terminar; debe terminar en `BUILD SUCCESS`.
 - No agregar dependencias a `pom.xml` sin preguntar.
 - Agregar Javadoc en español a las clases, interfaces y métodos públicos.
+## Ramas
+- `main` es producción; `develop` es integración.
+- Antes de cambiar código, crear desde `develop` una rama del tipo que corresponda: `feature/`, `bugfix/`, `chore/` o `refactor/`; `hotfix/` sale de `main`.
+- Usar nombres cortos, en minúsculas y con guiones, por ejemplo `feature/frontend-historial`.
+- Nunca trabajar directo en `main` ni en `develop`.
+- Al terminar, ejecutar `.\mvnw.cmd verify`, hacer commit en la rama y proponer un título para el pull request.
