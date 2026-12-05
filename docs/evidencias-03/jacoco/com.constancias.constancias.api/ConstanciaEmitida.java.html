@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConstanciaEmitida.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">constancias</a> &gt; <a href="index.source.html" class="el_package">com.constancias.constancias.api</a> &gt; <span class="el_source">ConstanciaEmitida.java</span></div><h1>ConstanciaEmitida.java</h1><pre class="source lang-java linenums"><span class="fc" id="L1">package com.constancias.constancias.api;</span>
+
+import java.time.Instant;
+import java.util.UUID;
+
+/**
+ * Representa los datos de una constancia emitida que se devuelve a los clientes.
+ *
+ * @param folio folio único de la constancia
+ * @param alumnoId identificador del alumno titular
+ * @param matricula matrícula del alumno
+ * @param nombreCompleto nombre completo del alumno
+ * @param carrera carrera académica del alumno
+ * @param semestre semestre registrado en la constancia
+ * @param periodoClave clave del periodo de la constancia
+ * @param estado estado actual de la constancia
+ * @param emitidaEn instante en que se emitió la constancia
+ */
+public record ConstanciaEmitida(
+		String folio,
+		UUID alumnoId,
+		String matricula,
+		String nombreCompleto,
+		String carrera,
+		short semestre,
+		String periodoClave,
+		String estado,
+		Instant emitidaEn) {
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

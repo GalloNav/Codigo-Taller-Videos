@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConsultaAlumnosJpa.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">constancias</a> &gt; <a href="index.source.html" class="el_package">com.constancias.alumnos.application</a> &gt; <span class="el_source">ConsultaAlumnosJpa.java</span></div><h1>ConsultaAlumnosJpa.java</h1><pre class="source lang-java linenums">package com.constancias.alumnos.application;
+import com.constancias.alumnos.api.*;
+import com.constancias.alumnos.infrastructure.persistence.*;
+import java.util.*;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+/**
+ * Implementa las consultas y confirmaciones de alumnos usando repositorios JPA.
+ */
+@Service
+@Transactional(readOnly=true)
+public class ConsultaAlumnosJpa implements ConsultaAlumnos {
+ private final AlumnoRepository alumnos;
+ private final InscripcionRepository inscripciones;
+
+ /**
+  * Crea el servicio con los repositorios de alumnos e inscripciones.
+  *
+  * @param alumnos repositorio de alumnos
+  * @param inscripciones repositorio de inscripciones
+  */
+<span class="fc" id="L22"> public ConsultaAlumnosJpa(AlumnoRepository alumnos, InscripcionRepository inscripciones) {</span>
+<span class="fc" id="L23">  this.alumnos=alumnos; this.inscripciones=inscripciones;</span>
+<span class="fc" id="L24"> }</span>
+
+ /**
+  * Busca hasta veinte alumnos por una coincidencia parcial, sin distinguir mayúsculas.
+  *
+  * @param fragmento texto que debe aparecer en la matrícula; si es {@code null} o está en blanco,
+  *                  no se realiza ninguna búsqueda
+  * @return alumnos coincidentes ordenados por matrícula; vacía si no hay coincidencias
+  */
+ public List&lt;AlumnoResumen&gt; buscar(String fragmento) {
+<span class="fc bfc" id="L34" title="All 4 branches covered.">  if(fragmento==null || fragmento.isBlank()) return List.of();</span>
+<span class="fc" id="L35">  return alumnos.findTop20ByMatriculaContainingIgnoreCaseOrderByMatriculaAsc(fragmento.trim())</span>
+<span class="fc" id="L36">   .stream().map(a-&gt;new AlumnoResumen(a.getId(),a.getMatricula(),a.getNombreCompleto())).toList();</span>
+ }
+
+ /**
+  * Verifica que el alumno exista y tenga exactamente una inscripción vigente válida.
+  *
+  * @param alumnoId identificador del alumno
+  * @return datos del alumno y de su inscripción confirmada
+  * @throws NullPointerException si {@code alumnoId} es {@code null}
+  * @throws NoSuchElementException si no se encontró el alumno
+  * @throws IllegalStateException si no tiene exactamente una inscripción vigente válida
+  */
+ public InscripcionConfirmada confirmar(UUID alumnoId) {
+<span class="fc" id="L49">  Objects.requireNonNull(alumnoId,&quot;Seleccione un alumno&quot;);</span>
+<span class="fc" id="L50">  alumnos.findById(alumnoId).orElseThrow(()-&gt;new NoSuchElementException(&quot;Alumno no encontrado&quot;));</span>
+<span class="fc" id="L51">  var vigentes=inscripciones.findByAlumnoIdAndPeriodoVigenteTrue(alumnoId);</span>
+<span class="fc bfc" id="L52" title="All 4 branches covered.">  if(vigentes.size()!=1 || !vigentes.getFirst().permiteConstancia())</span>
+<span class="fc" id="L53">   throw new IllegalStateException(&quot;Se requiere una inscripción activa en un único periodo vigente y alumno activo&quot;);</span>
+<span class="fc" id="L54">  var i=vigentes.getFirst(); var a=i.getAlumno();</span>
+<span class="fc" id="L55">  return new InscripcionConfirmada(a.getId(),i.getId(),a.getMatricula(),a.getNombreCompleto(),</span>
+<span class="fc" id="L56">    a.getCarrera(),i.getSemestre(),i.getPeriodo().getClave());</span>
+ }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Constancia.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">constancias</a> &gt; <a href="index.source.html" class="el_package">com.constancias.constancias.infrastructure.persistence</a> &gt; <span class="el_source">Constancia.java</span></div><h1>Constancia.java</h1><pre class="source lang-java linenums">package com.constancias.constancias.infrastructure.persistence;
+
+import java.time.Instant;
+import java.util.UUID;
+
+import org.hibernate.annotations.CreationTimestamp;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
+
+/**
+ * {@code alumnoId} e {@code inscripcionId} son referencias lógicas al módulo de alumnos, sin FK.
+ * Las columnas de {@code matricula} a {@code periodoClave} copian los datos del alumno al momento de emitir.
+ */
+@Entity
+@Table(name = &quot;constancias&quot;,
+		indexes = @Index(name = &quot;ix_constancias_alumno_emitida&quot;, columnList = &quot;alumno_id, emitida_en&quot;))
+public class Constancia {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.UUID)
+	@Column(name = &quot;id&quot;, nullable = false, updatable = false)
+	private UUID id;
+
+	@Column(name = &quot;folio&quot;, nullable = false, unique = true)
+	private String folio;
+
+	@Column(name = &quot;alumno_id&quot;, nullable = false)
+	private UUID alumnoId;
+
+	@Column(name = &quot;inscripcion_id&quot;, nullable = false)
+	private UUID inscripcionId;
+
+	@Column(name = &quot;matricula&quot;, nullable = false)
+	private String matricula;
+
+	@Column(name = &quot;nombre_completo&quot;, nullable = false)
+	private String nombreCompleto;
+
+	@Column(name = &quot;carrera&quot;, nullable = false)
+	private String carrera;
+
+	@Column(name = &quot;semestre&quot;, nullable = false)
+	private short semestre;
+
+	@Column(name = &quot;periodo_clave&quot;, nullable = false)
+	private String periodoClave;
+
+	@Column(name = &quot;estado&quot;, nullable = false)
+	private String estado;
+
+	@Column(name = &quot;emitida_en&quot;, nullable = false)
+	private Instant emitidaEn;
+
+	@CreationTimestamp
+	@Column(name = &quot;created_at&quot;, nullable = false, updatable = false)
+	private Instant createdAt;
+
+<span class="fc" id="L64">	protected Constancia() {</span>
+<span class="fc" id="L65">	}</span>
+
+	public Constancia(String folio, UUID alumnoId, UUID inscripcionId, String matricula, String nombreCompleto,
+<span class="fc" id="L68">			String carrera, short semestre, String periodoClave, String estado, Instant emitidaEn) {</span>
+<span class="fc" id="L69">		this.folio = folio;</span>
+<span class="fc" id="L70">		this.alumnoId = alumnoId;</span>
+<span class="fc" id="L71">		this.inscripcionId = inscripcionId;</span>
+<span class="fc" id="L72">		this.matricula = matricula;</span>
+<span class="fc" id="L73">		this.nombreCompleto = nombreCompleto;</span>
+<span class="fc" id="L74">		this.carrera = carrera;</span>
+<span class="fc" id="L75">		this.semestre = semestre;</span>
+<span class="fc" id="L76">		this.periodoClave = periodoClave;</span>
+<span class="fc" id="L77">		this.estado = estado;</span>
+<span class="fc" id="L78">		this.emitidaEn = emitidaEn;</span>
+<span class="fc" id="L79">	}</span>
+
+	public UUID getId() {
+<span class="fc" id="L82">		return id;</span>
+	}
+
+	public String getFolio() {
+<span class="fc" id="L86">		return folio;</span>
+	}
+
+	public UUID getAlumnoId() {
+<span class="fc" id="L90">		return alumnoId;</span>
+	}
+
+	public UUID getInscripcionId() {
+<span class="fc" id="L94">		return inscripcionId;</span>
+	}
+
+	public String getMatricula() {
+<span class="fc" id="L98">		return matricula;</span>
+	}
+
+	public String getNombreCompleto() {
+<span class="fc" id="L102">		return nombreCompleto;</span>
+	}
+
+	public String getCarrera() {
+<span class="fc" id="L106">		return carrera;</span>
+	}
+
+	public short getSemestre() {
+<span class="fc" id="L110">		return semestre;</span>
+	}
+
+	public String getPeriodoClave() {
+<span class="fc" id="L114">		return periodoClave;</span>
+	}
+
+	public String getEstado() {
+<span class="fc" id="L118">		return estado;</span>
+	}
+
+	public Instant getEmitidaEn() {
+<span class="fc" id="L122">		return emitidaEn;</span>
+	}
+
+	public Instant getCreatedAt() {
+<span class="nc" id="L126">		return createdAt;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -1,0 +1,15 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+constancias,com.constancias.alumnos.api,AlumnoResumen,0,12,0,0,0,1,0,1,0,1
+constancias,com.constancias.alumnos.api,InscripcionConfirmada,0,24,0,0,0,1,0,1,0,1
+constancias,com.constancias,ConstanciasApplication,5,3,0,0,2,1,1,1,1,1
+constancias,com.constancias.notificaciones.infrastructure.logging,NotificadorLog,0,25,0,0,0,4,0,3,0,3
+constancias,com.constancias.notificaciones.infrastructure.persistence,NotificacionEnvio,39,3,0,0,14,2,8,1,8,1
+constancias,com.constancias.constancias.application,EmisionService,32,116,0,2,6,18,2,7,2,6
+constancias,com.constancias.constancias.infrastructure.persistence,Constancia,3,69,0,0,1,25,1,13,1,13
+constancias,com.constancias.constancias.infrastructure.persistence,Folio,3,24,0,0,1,8,1,4,1,4
+constancias,com.constancias.constancias.api,ConstanciaEmitida,0,30,0,0,0,1,0,1,0,1
+constancias,com.constancias.alumnos.infrastructure.persistence,Alumno,6,36,0,0,2,14,2,7,2,7
+constancias,com.constancias.alumnos.infrastructure.persistence,Inscripcion,6,47,0,6,2,13,2,10,2,7
+constancias,com.constancias.alumnos.infrastructure.persistence,Periodo,9,24,0,0,3,10,3,4,3,4
+constancias,com.constancias.constancias.web,ConstanciasController,5,61,0,0,1,12,1,7,1,7
+constancias,com.constancias.alumnos.application,ConsultaAlumnosJpa,0,97,0,8,0,14,0,9,0,5

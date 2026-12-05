@@ -34,4 +34,8 @@ public class Folio {
 	public int getUltimoNumero() {
 		return ultimoNumero;
 	}
+
+	public int incrementarNumero() {
+		return ++ultimoNumero;
+	}
 }
