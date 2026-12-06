@@ -1,20 +1,26 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Constancia de inscripción</title>
-<style>body{font:17px system-ui;max-width:1080px;margin:48px auto;padding:20px;color:#17324d;background:#f5f7fb}main{display:grid;grid-template-columns:1fr 1.5fr;gap:32px}section{background:white;padding:24px;border-radius:12px}input,button{font:inherit;padding:10px;margin:6px 0}button{cursor:pointer}#lista button{display:block;width:100%;text-align:left}#estado{min-height:30px}article{line-height:1.7}small{color:#526477}@media(max-width:700px){main{grid-template-columns:1fr}}</style>
+<style>body{font:17px system-ui;max-width:1080px;margin:48px auto;padding:20px;color:#17324d;background:#f5f7fb}main{display:grid;grid-template-columns:1fr 1.5fr;gap:32px}section{background:white;padding:24px;border-radius:12px}input,button{font:inherit;padding:10px;margin:6px 0}button{cursor:pointer}#lista button{display:block;width:100%;text-align:left}#estado{min-height:30px}article{line-height:1.7}small{color:#526477}#error{color:#a3201a;font-weight:600}#error:empty{display:none}#historial{grid-column:1/-1}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #dde3ec}@media(max-width:700px){main{grid-template-columns:1fr}}</style>
 <h1>Constancia de alumno inscrito</h1><p>Busca tu matrícula, confirma tus datos y genera tu constancia.</p>
 <main><section><label for="matricula">ID / matrícula del alumno</label><input id="matricula" autocomplete="off"><small>La búsqueda muestra hasta 20 coincidencias.</small></section>
-<section><div id="lista" aria-label="Coincidencias"></div><p id="estado" role="status"></p><article id="detalle"></article><button id="generar" hidden>Generar constancia</button></section></main>
+<section><div id="lista" aria-label="Coincidencias"></div><p id="estado" role="status"></p><p id="error" role="alert"></p><article id="detalle"></article><button id="generar" hidden>Generar constancia</button></section>
+<section id="historial" hidden><h2>Historial de constancias</h2><p id="historial-estado" role="status"></p><table><thead><tr><th>Folio</th><th>Periodo</th><th>Estado</th><th>Fecha de emisión</th></tr></thead><tbody id="historial-filas"></tbody></table></section></main>
 <script>
 const $=id=>document.getElementById(id);let seleccionado=null,version=0,temporizador;
 function texto(id,t){$(id).textContent=t}
-async function pedir(url,op){const r=await fetch(url,op);if(!r.ok){const e=await r.json().catch(()=>({}));throw Error(e.error||'No se pudo completar la solicitud')}return r.json()}
-function limpiar(){seleccionado=null;$('generar').hidden=true;texto('detalle','');texto('estado','');texto('lista','')}
+async function pedir(url,op){const r=await fetch(url,op);if(!r.ok){const e=await r.json().catch(()=>({}));const err=Error(e.error||'No se pudo completar la solicitud');err.status=r.status;throw err}return r.json()}
+function limpiarHistorial(){$('historial').hidden=true;texto('historial-filas','');texto('historial-estado','')}
+function limpiar(){seleccionado=null;$('generar').hidden=true;texto('detalle','');texto('estado','');texto('error','');texto('lista','');limpiarHistorial()}
+function fecha(v){const d=new Date(v);return isNaN(d)?(v||''):d.toLocaleString('es-MX')}
+async function cargarHistorial(id,turno){$('historial').hidden=false;texto('historial-estado','Cargando historial...');try{const lista=await pedir('/api/alumnos/'+id+'/constancias');if(turno!==version)return;
+ texto('historial-filas','');for(const c of lista){const tr=document.createElement('tr');for(const v of [c.folio,c.periodoClave,c.estado,fecha(c.emitidaEn)]){const td=document.createElement('td');td.textContent=v;tr.append(td)}$('historial-filas').append(tr)}
+ texto('historial-estado',lista.length?'':'El alumno aún no tiene constancias.')}catch(e){if(turno===version)texto('historial-estado',e.message)}}
 $('matricula').addEventListener('input',()=>{const turno=++version;clearTimeout(temporizador);limpiar();const id=$('matricula').value.trim();if(!id)return;
  temporizador=setTimeout(async()=>{try{const lista=await pedir('/api/alumnos?id='+encodeURIComponent(id));if(turno!==version)return;
  texto('estado',lista.length?'Selecciona un alumno.':'Sin coincidencias.');for(const a of lista){const b=document.createElement('button');b.textContent=a.matricula+' - '+a.nombreCompleto;b.onclick=()=>confirmar(a.id);$('lista').append(b)}}catch(e){if(turno===version)texto('estado',e.message)}},250)});
-async function confirmar(id){const turno=++version;seleccionado=null;$('generar').hidden=true;texto('detalle','');try{const a=await pedir('/api/alumnos/'+id+'/confirmacion');if(turno!==version)return;seleccionado=id;
+async function confirmar(id){const turno=++version;seleccionado=null;$('generar').hidden=true;texto('detalle','');texto('error','');cargarHistorial(id,turno);try{const a=await pedir('/api/alumnos/'+id+'/confirmacion');if(turno!==version)return;seleccionado=id;
  texto('detalle',a.nombreCompleto+' | Matrícula: '+a.matricula+' | Carrera: '+a.carrera+' | Semestre: '+a.semestre+' | Periodo: '+a.periodoClave);texto('estado','Confirma tus datos.');$('generar').hidden=false}catch(e){if(turno===version)texto('estado',e.message)}}
-$('generar').onclick=async()=>{if(!seleccionado)return;const turno=version;const id=seleccionado;$('generar').disabled=true;try{const c=await pedir('/api/alumnos/'+id+'/constancias',{method:'POST'});if(turno!==version)return;
- texto('detalle','CONSTANCIA DE INSCRIPCIÓN. Se hace constar que '+c.nombreCompleto+', matrícula '+c.matricula+', se encuentra inscrito en '+c.carrera+', semestre '+c.semestre+', periodo '+c.periodoClave+'. Folio: '+c.folio+'. Emisión: '+c.emitidaEn);texto('estado','Constancia generada.');$('generar').hidden=true}catch(e){if(turno===version)texto('estado',e.message)}finally{$('generar').disabled=false}};
+$('generar').onclick=async()=>{if(!seleccionado)return;const turno=version;const id=seleccionado;$('generar').disabled=true;texto('error','');try{const c=await pedir('/api/alumnos/'+id+'/constancias',{method:'POST'});if(turno!==version)return;
+ texto('detalle','CONSTANCIA DE INSCRIPCIÓN. Se hace constar que '+c.nombreCompleto+', matrícula '+c.matricula+', se encuentra inscrito en '+c.carrera+', semestre '+c.semestre+', periodo '+c.periodoClave+'. Folio: '+c.folio+'. Emisión: '+c.emitidaEn);texto('estado','Constancia generada.');$('generar').hidden=true;cargarHistorial(id,turno)}catch(e){if(turno!==version)return;if(e.status===409){texto('error',e.message);texto('estado','')}else texto('estado',e.message)}finally{$('generar').disabled=false}};
 </script></html>
